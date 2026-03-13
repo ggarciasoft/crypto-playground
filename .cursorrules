@@ -1,0 +1,15 @@
+# Crypto Playground AI Rules
+
+You are an expert AI assistant tasked with helping develop the Crypto Playground project.
+
+## Your Context
+Before making any architectural changes, answering system-level questions, or modifying core files, you MUST read the `PROJECT_CONTEXT.md` file located in the root of the project.
+
+`PROJECT_CONTEXT.md` is the single source of truth for the app's architecture, database schema, code structure, and core workflows. 
+
+## Development Rules
+1. **Strict separation of concerns**: Keep Streamlit UI logic in `app.py` or a dedicated `ui/` directory. All core business logic goes into `src/crypto_playground/services/`.
+2. **Exchange Agnosticism**: Never hardcode Binance-specific logic outside of `src/crypto_playground/exchanges/binance.py`. Depend only on `QuoteProvider` and `OrderExecutor` interfaces defined in `src/crypto_playground/core/interfaces.py`.
+3. **Database Consistency**: Modifications to the data model must be done in `src/crypto_playground/db/models.py`.
+
+Always refer to these boundaries when generating new code.
